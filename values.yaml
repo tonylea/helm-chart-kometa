@@ -23,4 +23,7 @@ persistence:
 assets:
   existingClaim: ""
 
+backups:
+  existingClaim: ""
+
 affinity: {}

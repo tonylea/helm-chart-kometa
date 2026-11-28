@@ -64,6 +64,10 @@ spec:
                 - name: assets
                   mountPath: /config/assets
                 {{- end }}
+                {{- if .Values.backups.existingClaim }}
+                - name: backups
+                  mountPath: /config/backups
+                {{- end }}
                 - name: tmp
                   mountPath: /tmp
           {{- with .Values.affinity }}
@@ -79,6 +83,11 @@ spec:
                 name: {{ .Release.Name }}-config
             {{- with .Values.assets.existingClaim }}
             - name: assets
+              persistentVolumeClaim:
+                claimName: {{ . }}
+            {{- end }}
+            {{- with .Values.backups.existingClaim }}
+            - name: backups
               persistentVolumeClaim:
                 claimName: {{ . }}
             {{- end }}

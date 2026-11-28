@@ -24,6 +24,7 @@ Kometa's config directory, `/config`, is a persistent volume holding its SQLite 
 | `persistence.storageClassName` | the cluster's default class |
 | `persistence.size` | `10Gi` |
 | `assets.existingClaim` | none; Kometa's asset directory stays on the config volume |
+| `backups.existingClaim` | none; mounted at `/config/backups` when set |
 | `affinity` | none |
 
 `config` is the content of [`config.yml`](https://kometa.wiki/en/latest/config/overview/).
