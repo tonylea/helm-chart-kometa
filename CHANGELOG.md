@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.1.0](https://github.com/tonylea/helm-chart-kometa/compare/v1.0.0...v1.1.0) (2026-11-28)
+
+### Features
+
+* mount a claim at /config/backups for Kometa's backups ([8e6ddde](https://github.com/tonylea/helm-chart-kometa/commit/8e6ddde5eacfa10dd1796bb64e39c59b51d69769))
+
+### Documentation
+
+* trim the backups claim's README entry to one table row ([5e508cf](https://github.com/tonylea/helm-chart-kometa/commit/5e508cfbe884a5c94f54abd9e5d129c2d7ae8e8e))
+
 ## 1.0.0 (2026-11-22)
 
 ### Features
