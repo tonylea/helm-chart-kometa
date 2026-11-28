@@ -24,7 +24,7 @@ Kometa's config directory, `/config`, is a persistent volume holding its SQLite 
 | `persistence.storageClassName` | the cluster's default class |
 | `persistence.size` | `10Gi` |
 | `assets.existingClaim` | none; Kometa's asset directory stays on the config volume |
-| `backups.existingClaim` | none; nothing is mounted at `/config/backups` |
+| `backups.existingClaim` | none; mounted at `/config/backups` when set |
 | `affinity` | none |
 
 `config` is the content of [`config.yml`](https://kometa.wiki/en/latest/config/overview/).
@@ -46,8 +46,6 @@ Kometa's config directory, `/config`, is a persistent volume holding its SQLite 
   The cache is a SQLite database, so `/config` needs block storage, not a network share such as NFS, whose locking SQLite can't rely on.
   Without the cache, every run applies every overlay again.
 - For `assets.existingClaim`, the claim and its directory: Kometa doesn't create its asset directory.
-- For `backups.existingClaim`, the claim, mounted at `/config/backups`, and `config.yml` writing its backups there, such as `mass_metadata_update`'s `backup.path`.
-  The backups are plain files, so they can sit on a network share.
 
 ## Usage
 
