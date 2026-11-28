@@ -163,6 +163,22 @@ tests:
             persistentVolumeClaim:
               claimName: kometa-assets
 
+  - it: mounts the backups claim at /config/backups
+    set:
+      backups.existingClaim: kometa-backups
+    asserts:
+      - contains:
+          path: spec.jobTemplate.spec.template.spec.containers[0].volumeMounts
+          content:
+            name: backups
+            mountPath: /config/backups
+      - contains:
+          path: spec.jobTemplate.spec.template.spec.volumes
+          content:
+            name: backups
+            persistentVolumeClaim:
+              claimName: kometa-backups
+
   - it: passes the resources and affinity
     set:
       resources:
