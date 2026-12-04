@@ -1,6 +1,6 @@
 {
   "name": "helm-chart-kometa",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Deploys Kometa, which manages Plex collections, overlays and metadata",
   "private": true,
   "repository": {

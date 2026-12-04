@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.2.0](https://github.com/tonylea/helm-chart-kometa/compare/v1.1.0...v1.2.0) (2026-12-04)
+
+### Features
+
+* support extra volumes and mounts ([2e03d52](https://github.com/tonylea/helm-chart-kometa/commit/2e03d527861228fbd98ed7bad287761097914043))
+
 ## [1.1.0](https://github.com/tonylea/helm-chart-kometa/compare/v1.0.0...v1.1.0) (2026-11-28)
 
 ### Features
