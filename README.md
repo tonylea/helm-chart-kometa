@@ -25,11 +25,14 @@ Kometa's config directory, `/config`, is a persistent volume holding its SQLite 
 | `persistence.size` | `10Gi` |
 | `assets.existingClaim` | none; Kometa's asset directory stays on the config volume |
 | `backups.existingClaim` | none; mounted at `/config/backups` when set |
+| `extraVolumes` | none |
+| `extraVolumeMounts` | none |
 | `affinity` | none |
 
 `config` is the content of [`config.yml`](https://kometa.wiki/en/latest/config/overview/).
 `files` maps a file name to the content of a collection, overlay or playlist file, mounted at `/config/<name>`, so `config.yml` refers to it as `config/<name>`.
 `secretEnv` names an existing Secret whose keys become env vars: a key `KOMETA_<NAME>` is read in `config.yml` as `<<name>>`, and the name can't contain underscores.
+`extraVolumes` and `extraVolumeMounts` add volumes to the pod and mount them in Kometa's container, for example to give it local poster images.
 `timeZone` is used for the schedule and given to Kometa as `TZ`.
 
 ## Fixed settings

@@ -179,6 +179,30 @@ tests:
             persistentVolumeClaim:
               claimName: kometa-backups
 
+  - it: adds the extra volumes and mounts
+    set:
+      extraVolumes:
+        - name: posters
+          configMap:
+            name: posters
+      extraVolumeMounts:
+        - name: posters
+          mountPath: /posters
+          readOnly: true
+    asserts:
+      - contains:
+          path: spec.jobTemplate.spec.template.spec.containers[0].volumeMounts
+          content:
+            name: posters
+            mountPath: /posters
+            readOnly: true
+      - contains:
+          path: spec.jobTemplate.spec.template.spec.volumes
+          content:
+            name: posters
+            configMap:
+              name: posters
+
   - it: passes the resources and affinity
     set:
       resources:

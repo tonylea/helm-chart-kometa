@@ -26,4 +26,7 @@ assets:
 backups:
   existingClaim: ""
 
+extraVolumes: []
+extraVolumeMounts: []
+
 affinity: {}
